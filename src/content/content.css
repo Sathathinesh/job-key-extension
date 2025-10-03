@@ -1,0 +1,107 @@
+/* JobKey Content Script Styles */
+
+.jobkey-highlight {
+  background-color: #fff3cd;
+  border: 1px solid #ffeaa7;
+  border-radius: 3px;
+  padding: 1px 2px;
+  margin: 0 1px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+  transition: all 0.2s ease;
+}
+
+.jobkey-highlight:hover {
+  background-color: #ffeaa7;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+}
+
+/* High priority keywords */
+.jobkey-highlight.high-priority {
+  background-color: #f8d7da;
+  border-color: #f5c6cb;
+  color: #721c24;
+}
+
+.jobkey-highlight.high-priority:hover {
+  background-color: #f5c6cb;
+}
+
+/* Medium priority keywords */
+.jobkey-highlight.medium-priority {
+  background-color: #fff3cd;
+  border-color: #ffeaa7;
+  color: #856404;
+}
+
+.jobkey-highlight.medium-priority:hover {
+  background-color: #ffeaa7;
+}
+
+/* Low priority keywords */
+.jobkey-highlight.low-priority {
+  background-color: #d4edda;
+  border-color: #c3e6cb;
+  color: #155724;
+}
+
+.jobkey-highlight.low-priority:hover {
+  background-color: #c3e6cb;
+}
+
+/* Animation for new highlights */
+@keyframes jobkey-fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.jobkey-highlight.new-highlight {
+  animation: jobkey-fadeIn 0.3s ease-out;
+}
+
+/* Tooltip styles for highlighted keywords */
+.jobkey-tooltip {
+  position: relative;
+  display: inline-block;
+}
+
+.jobkey-tooltip .jobkey-tooltiptext {
+  visibility: hidden;
+  width: 200px;
+  background-color: #333;
+  color: #fff;
+  text-align: center;
+  border-radius: 6px;
+  padding: 8px;
+  position: absolute;
+  z-index: 10000;
+  bottom: 125%;
+  left: 50%;
+  margin-left: -100px;
+  opacity: 0;
+  transition: opacity 0.3s;
+  font-size: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.jobkey-tooltip .jobkey-tooltiptext::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  margin-left: -5px;
+  border-width: 5px;
+  border-style: solid;
+  border-color: #333 transparent transparent transparent;
+}
+
+.jobkey-tooltip:hover .jobkey-tooltiptext {
+  visibility: visible;
+  opacity: 1;
+}
